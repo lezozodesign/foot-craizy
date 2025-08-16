@@ -1,11 +1,13 @@
 @extends('layouts.app')
 
 @section('content')
-<h2>⚽ Liste des Buts</h2>
+
+
+<h2>Liste des Buts</h2>
 
 <a href="{{ route('goals.create') }}">
     <button style="margin-bottom:1rem; background:#007f5f; color:#fff; border:none; padding:0.6rem 1rem; border-radius:8px;">
-        ➕ Ajouter un But
+        Ajouter un But
     </button>
 </a>
 

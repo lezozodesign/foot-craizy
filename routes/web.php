@@ -6,9 +6,13 @@ use App\Http\Controllers\PlayerController;
 use App\Http\Controllers\GameController;
 use App\Http\Controllers\GoalController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\MainController;
+use App\Http\Middleware\GuestMiddleware;
 
 // Page d'accueil
-Route::get('/', [TeamController::class, 'index'])->name('home');
+Route::get('/', [MainController::class, 'home'])->name('home');
+
+Route::get('/teams', [TeamController::class, 'index'])->name('home');
 Route::resource('players', PlayerController::class);
 
 
@@ -58,8 +62,15 @@ Route::put('/games/{game}', [GameController::class, 'update'])->name('games.upda
 Route::delete('/games/{game}', [GameController::class, 'destroy'])->name('games.destroy');
 
 // ------------------ AUTH ------------------
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login']);
-Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-Route::post('/register', [AuthController::class, 'register']);
+Route::middleware([GuestMiddleware::class])->group(function () {
+    Route::get('/', [MainController::class, 'home'])->name('home');
+    Route::get('/auth/login', [MainController::class, 'login'])->name('auth.login');
+    Route::get('/auth/register', [MainController::class, 'register'])->name('auth.register');
+
+    Route::post('/auth/login', [AuthController::class, 'login'])->name('auth.login');
+    Route::post('/auth/register', [AuthController::class, 'register'])->name('auth.register');
+});
+
+Route::get('/profile', [MainController::class, 'profile'])->name('profile')->middleware("auth");
+Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

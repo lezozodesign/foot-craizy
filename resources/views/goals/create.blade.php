@@ -78,7 +78,7 @@ textarea {
 </style>
 
 <div class="form-container">
-    <h2>➕ Ajouter un But</h2>
+    <h2> Ajouter un But</h2>
 
     <form action="{{ route('goals.store') }}" method="POST">
         @csrf

@@ -37,4 +37,21 @@ class GoalController extends Controller
 
         return redirect()->route('goals.index')->with('success', 'But ajouté avec succès.');
     }
+
+    public function edit($id)
+    {
+        $goal = Goal::findOrFail($id); // récupère le but à éditer
+        $games = Game::with(['homeTeam', 'awayTeam'])->get();
+        $players = Player::all();
+
+        return view('goals.edit', compact('goal', 'games', 'players'));
+    }
+
+
+    public function destroy($id)
+    {
+        $goal = Goal::findOrFail($id); // récupère le but
+        $goal->delete();               // supprime la ligne
+        return redirect()->route('goals.index')->with('success', 'But supprimé avec succès.');
+    }
 }
